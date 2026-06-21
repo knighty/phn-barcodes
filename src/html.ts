@@ -1,4 +1,4 @@
-import { escapeHTML } from "./escape";
+import { escapeHTML } from "./dom";
 
 export function html(literalSections: { raw: any; }, ...substs: any[]) {
 	// Use raw literal sections: we don’t want
