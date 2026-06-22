@@ -9,8 +9,5 @@ export type Handler = {
 	}) => void | Observable<any>;
 	init: () => HTMLElement;
 	update: (code: string) => void;
-	download: (parameters: {
-		code: string;
-		itemName: string;
-	}) => void;
+	download: (filenameHandler: (name:string) => string) => void;
 };

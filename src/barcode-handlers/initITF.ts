@@ -45,6 +45,7 @@ export function initITF(prefix: number, name: string) {
 					font: options.fontFamilyBarcode,
 					fontSize: 25,
 					margin: 0,
+					marginBottom: 5,
 					height: barcodeHeight,
 				});
 				e.setAttribute("width", `${width}`);
@@ -54,8 +55,8 @@ export function initITF(prefix: number, name: string) {
 			} catch (e) {
 			}
 		},
-		download(params) {
-			save(svgToBlob(element), `${name.replace(" ", "")}-${params.code}.svg`);
+		download(filenameHandler: (name:string) => string) {
+			save(svgToBlob(element), filenameHandler(name));
 		},
 	} satisfies Handler;
 }

@@ -59,7 +59,8 @@ export function initUPC(type: "big" | "small", name: string) {
 					fontOptions: "bold",
 					font: options.fontFamilyBarcode,
 					flat: true,
-					margin: 0
+					margin: 0,
+					marginBottom: 5,
 				});
 				e.setAttribute("x", `${innerMargin + borderWidth}`);
 				e.setAttribute("y", `${topHeight + innerMargin}`);
@@ -68,8 +69,8 @@ export function initUPC(type: "big" | "small", name: string) {
 			} catch (e) {
 			}
 		},
-		download(params) {
-			save(svgToBlob(element), `${name}-${params.code}.svg`);
+		download(filenameHandler: (name:string) => string) {
+			save(svgToBlob(element), filenameHandler(name));
 		},
 	} satisfies Handler;
 }
